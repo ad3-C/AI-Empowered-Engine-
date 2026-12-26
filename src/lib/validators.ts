@@ -18,14 +18,5 @@ export const checkoutSchema = z.object({
   shippingAddress: z.string().min(5),
 });
 
-export const userRegistrationSchema = z.object({
-  name: z.string().min(2).max(100),
-  email: z.string().email(),
-  password: z.string().min(6).max(100),
-  phone: z.string().optional(),
-  tier: z.enum(['GENERAL', 'RESEARCHER', 'STUDENT']).optional(),
-});
-
 export type GenerateContentInput = z.infer<typeof generateContentSchema>;
 export type CheckoutInput = z.infer<typeof checkoutSchema>;
-export type UserRegistrationInput = z.infer<typeof userRegistrationSchema>;
