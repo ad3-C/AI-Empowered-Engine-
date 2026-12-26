@@ -3,6 +3,7 @@ import { database } from '@/lib/database-client';
 import { razorpayGateway } from '@/lib/payment-gateways/razorpay';
 import { stripeGateway } from '@/lib/payment-gateways/stripe';
 import { paypalGateway } from '@/lib/payment-gateways/paypal';
+import { toPrismaJsonObject } from '@/lib/prisma-json';
 import { z } from 'zod';
 
 const paymentSchema = z.object({
@@ -11,7 +12,7 @@ const paymentSchema = z.object({
   currency: z.string().default('INR'),
   gateway: z.enum(['RAZORPAY', 'STRIPE', 'PAYPAL']),
   orderId: z.string(),
-  metadata: z.record(z.any()).optional(),
+  metadata: z.record(z.string(), z.string()).optional(),
 });
 
 export async function POST(req: NextRequest) {
@@ -19,8 +20,8 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const validated = paymentSchema.parse(body);
 
-    let paymentResult;
-    let gatewayOrderId;
+    let paymentResult: unknown;
+    let gatewayOrderId: string;
 
     // Create payment based on gateway
     switch (validated.gateway) {
@@ -77,7 +78,7 @@ export async function POST(req: NextRequest) {
         currency: validated.currency,
         gateway: validated.gateway,
         status: 'PENDING',
-        gatewayResponse: paymentResult,
+        gatewayResponse: toPrismaJsonObject(paymentResult),
       },
     });
 

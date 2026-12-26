@@ -3,6 +3,7 @@ import { database } from '@/lib/database-client';
 import { razorpayGateway } from '@/lib/payment-gateways/razorpay';
 import { stripeGateway } from '@/lib/payment-gateways/stripe';
 import { paypalGateway } from '@/lib/payment-gateways/paypal';
+import { toPrismaJsonObject } from '@/lib/prisma-json';
 import { z } from 'zod';
 
 const verifySchema = z.object({
@@ -56,19 +57,24 @@ export async function POST(req: NextRequest) {
       where: { paymentId: validated.paymentId },
       data: { 
         status: 'SUCCESS',
-        gatewayResponse: verificationResult.payment || verificationResult.capture
+        gatewayResponse: toPrismaJsonObject(
+          'payment' in verificationResult
+            ? verificationResult.payment
+            : verificationResult.capture
+        ),
       },
     });
 
     // Update order status if linked
     const order = await database.order.findUnique({
       where: { orderNumber: validated.orderId },
+      include: { product: { select: { sellerId: true } } },
     });
 
     if (order) {
       await database.order.update({
         where: { id: order.id },
-        data: { status: 'PAID', paymentId: payment.id },
+        data: { status: 'PAID' },
       });
 
       // Update product stats
@@ -82,7 +88,7 @@ export async function POST(req: NextRequest) {
 
       // Credit seller
       await database.user.update({
-        where: { id: order.user.id },
+        where: { id: order.product.sellerId },
         data: {
           balance: { increment: order.sellerAmount },
           totalEarnings: { increment: order.sellerAmount },
