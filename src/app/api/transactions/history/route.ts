@@ -10,8 +10,8 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    let payments = [];
-    let withdrawals = [];
+    let payments: Awaited<ReturnType<typeof database.payment.findMany>> = [];
+    let withdrawals: Awaited<ReturnType<typeof database.withdrawal.findMany>> = [];
 
     if (type === 'payments' || type === 'all') {
       payments = await database.payment.findMany({

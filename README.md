@@ -1,7 +1,12 @@
 # 🌊 AURELIA V2.0 - Ultimate AI Content Platform
 
 ## 🎯 Overview
-Enterprise-grade AI content generation, publishing, and monetization platform with automated royalty distribution.
+AURELIA is an early AI-content marketplace prototype. Evidence review is a
+browser-only metadata check; AI generation, evidence retrieval, DOI registration,
+payments, and royalty distribution are not production-ready integrations.
+
+Start with the [product principles](docs/PRODUCT_PRINCIPLES.md), [implementation
+roadmap](docs/IMPLEMENTATION_ROADMAP.md), and [evidence review guide](docs/EVIDENCE_REVIEW.md).
 
 ## 🚀 Quick Start
 
@@ -39,32 +44,39 @@ npx prisma generate    # Regenerate client
 
 ## 🌐 Deploy to Render
 
-### Build Command
-```bash
-npm install && npx prisma generate && npm run build
-```
+1. Push this repository to GitHub and create a new **Blueprint** in Render using
+   the repository's `render.yaml`.
+2. Render provisions the Node web service and PostgreSQL database. The build
+   command installs dependencies and builds Next.js; the start command applies
+   committed Prisma migrations before starting the server.
+3. After the first deploy, set `NEXT_PUBLIC_BASE_URL` in the web service's
+   environment to its public `https://...onrender.com` URL, then redeploy.
+4. Add any payment or AI provider credentials you use as secret environment
+   variables in Render. Do not commit `.env` or production credentials.
 
-### Start Command
-```bash
-npm start
-```
-
-### Environment Variables
-- `DATABASE_URL` - PostgreSQL connection string
-- `NODE_ENV` - production
-- `NEXT_PUBLIC_BASE_URL` - Your live URL
+The Blueprint uses Render's free plans to make setup accessible. Free
+PostgreSQL databases expire after 30 days, so choose a paid database plan for
+persistent production data. Free web services may spin down when idle.
 
 ## 📊 Business Model
-- **70%** → Creator (Seller)
-- **20%** → Platform Fee
-- **10%** → Operations
+
+The 70% creator / 20% platform / 10% operations split is a proposed model, not a
+verified live payout flow. Do not accept production payments until the ledger
+implements and reconciles every share.
 
 ## 🛠️ Tech Stack
-- Next.js 14 (App Router)
+- Next.js 16 (App Router)
 - Prisma 5.22.0 + PostgreSQL
 - Tailwind CSS + Framer Motion
 - Zod Validation
 - TypeScript
+
+## ⚠️ Production readiness
+
+The current AI generation API is a simulation and can create fabricated
+DOI-shaped identifiers and random quality scores. Do not use it to sell or
+publish content as researched or DOI-registered. See the roadmap's release gates
+before enabling public or commercial use.
 
 ## 📝 License
 MIT © AURELIA Team

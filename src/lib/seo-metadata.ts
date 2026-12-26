@@ -4,7 +4,7 @@ interface ProductData {
   title: string;
   description: string;
   basePrice: number;
-  coverImage?: string;
+  coverImage?: string | null;
   category: string;
   language: string;
   qualityScore: number;

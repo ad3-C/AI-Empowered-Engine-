@@ -9,7 +9,7 @@ interface ProductCardProps {
     language: string;
     qualityScore: number;
     wordCount: number;
-    coverImage?: string;
+    coverImage?: string | null;
     seller: { name: string };
   };
 }

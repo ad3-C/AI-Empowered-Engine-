@@ -10,15 +10,16 @@ export const metadata = {
 export default async function MarketplacePage({
   searchParams,
 }: {
-  searchParams: { category?: string; language?: string; search?: string };
+  searchParams: Promise<{ category?: string; language?: string; search?: string }>;
 }) {
+  const filters = await searchParams;
   const products = await database.product.findMany({
     where: {
       status: 'ACTIVE',
-      ...(searchParams.category && { category: searchParams.category }),
-      ...(searchParams.language && { language: searchParams.language }),
-      ...(searchParams.search && {
-        title: { contains: searchParams.search, mode: 'insensitive' },
+      ...(filters.category && { category: filters.category }),
+      ...(filters.language && { language: filters.language }),
+      ...(filters.search && {
+        title: { contains: filters.search, mode: 'insensitive' },
       }),
     },
     include: { seller: { select: { name: true } } },
@@ -36,11 +37,11 @@ export default async function MarketplacePage({
           <input
             type="text"
             name="search"
-            defaultValue={searchParams.search}
+            defaultValue={filters.search}
             placeholder="🔍 Search..."
             className="flex-1 min-w-[200px] p-3 border border-gray-300 rounded-lg"
           />
-          <select name="category" defaultValue={searchParams.category} className="p-3 border border-gray-300 rounded-lg">
+          <select name="category" defaultValue={filters.category} className="p-3 border border-gray-300 rounded-lg">
             <option value="">All Categories</option>
             <option value="business">Business</option>
             <option value="technology">Technology</option>

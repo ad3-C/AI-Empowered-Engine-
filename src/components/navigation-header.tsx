@@ -10,6 +10,7 @@ export function NavigationHeader() {
         <nav className="flex gap-2 items-center flex-wrap">
           <Link href="/" className="px-4 py-2 rounded-full hover:bg-gray-100 font-semibold text-sm">Home</Link>
           <Link href="/marketplace" className="px-4 py-2 rounded-full hover:bg-gray-100 font-semibold text-sm">🛒 Market</Link>
+          <Link href="/evidence-review" className="px-4 py-2 rounded-full hover:bg-gray-100 font-semibold text-sm">🔎 Evidence</Link>
           <Link href="/dashboard" className="px-4 py-2 rounded-full hover:bg-gray-100 font-semibold text-sm">📊 Dashboard</Link>
           <Link href="/dashboard" className="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-full font-semibold text-sm">
             Login

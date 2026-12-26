@@ -7,14 +7,17 @@ export default function HomePage() {
       <NavigationHeader />
       
       <section className="bg-gradient-to-r from-sky-500 via-indigo-600 to-purple-700 text-white py-20 px-6 text-center">
-        <h1 className="text-5xl md:text-6xl font-bold mb-6">🌊 Ultimate AI Content Platform</h1>
-        <p className="text-xl mb-8 opacity-95">Real Content • Multi-Language • Subscriptions • QR Tracking</p>
+        <h1 className="text-5xl md:text-6xl font-bold mb-6">🌊 AURELIA Content Workspace</h1>
+        <p className="text-xl mb-8 opacity-95">Evidence review • Human judgment • Inclusive publishing</p>
         <div className="flex gap-4 justify-center flex-wrap">
           <Link href="/dashboard" className="bg-amber-500 hover:bg-amber-600 px-8 py-3 rounded-full font-bold transition-all">
-            🧬 Generate Free
+            🧬 Open Dashboard
           </Link>
           <Link href="/marketplace" className="bg-white text-indigo-600 hover:bg-gray-100 px-8 py-3 rounded-full font-bold transition-all">
             🛒 Browse Market
+          </Link>
+          <Link href="/evidence-review" className="bg-white/15 hover:bg-white/25 px-8 py-3 rounded-full font-bold transition-all">
+            🔎 Review Evidence
           </Link>
         </div>
       </section>

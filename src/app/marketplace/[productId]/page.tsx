@@ -3,19 +3,23 @@ import { generateProductMetadata } from '@/lib/seo-metadata';
 import { notFound } from 'next/navigation';
 import { NavigationHeader } from '@/components/navigation-header';
 
-export async function generateMetadata({ params }: { params: { productId: string } }) {
+type ProductPageProps = { params: Promise<{ productId: string }> };
+
+export async function generateMetadata({ params }: ProductPageProps) {
+  const { productId } = await params;
   const product = await database.product.findUnique({
-    where: { id: params.productId },
+    where: { id: productId },
     include: { seller: { select: { name: true } } },
   });
   
   if (!product) return {};
-  return generateProductMetadata(product, process.env.NEXT_PUBLIC_BASE_URL || '');
+  return generateProductMetadata(product);
 }
 
-export default async function ProductDetailPage({ params }: { params: { productId: string } }) {
+export default async function ProductDetailPage({ params }: ProductPageProps) {
+  const { productId } = await params;
   const product = await database.product.findUnique({
-    where: { id: params.productId },
+    where: { id: productId },
     include: { seller: { select: { name: true } } },
   });
 
