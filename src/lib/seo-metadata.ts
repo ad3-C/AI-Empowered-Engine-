@@ -12,7 +12,7 @@ interface ProductData {
   seller: { name: string };
 }
 
-export function generateProductMetadata(product: ProductData, baseUrl: string): Metadata {
+export function generateProductMetadata(product: ProductData): Metadata {
   const schemaData = {
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -26,11 +26,6 @@ export function generateProductMetadata(product: ProductData, baseUrl: string): 
       availability: 'https://schema.org/InStock',
       seller: { '@type': 'Organization', name: product.seller.name },
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: Math.min(5, product.qualityScore / 20).toFixed(1),
-      reviewCount: product.salesCount,
-    },
   };
 
   return {
@@ -41,11 +36,6 @@ export function generateProductMetadata(product: ProductData, baseUrl: string): 
       description: product.description.substring(0, 160),
       images: product.coverImage ? [{ url: product.coverImage, width: 400, height: 600 }] : [],
       type: 'article',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: product.title,
-      description: product.description.substring(0, 160),
     },
     other: {
       'application/ld+json': JSON.stringify(schemaData),
