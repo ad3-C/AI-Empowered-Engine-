@@ -73,10 +73,11 @@ implements and reconciles every share.
 
 ## ⚠️ Production readiness
 
-The current AI generation API is a simulation and can create fabricated
-DOI-shaped identifiers and random quality scores. Do not use it to sell or
-publish content as researched or DOI-registered. See the roadmap's release gates
-before enabling public or commercial use.
+The `/api/ai-generate` endpoint is disabled with HTTP 503. It does not create
+products, random quality scores, or DOI-shaped identifiers. AI generation,
+evidence retrieval, DOI registration, and human approval remain future
+milestones. Do not enable public or commercial use until the roadmap's release
+gates are implemented and verified.
 
 ## 📝 License
 MIT © AURELIA Team

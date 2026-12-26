@@ -18,10 +18,10 @@ metadata check, not proof of claim support or source quality. Human review is
 always required.
 Avoid entering personal or confidential material.
 
-## Existing generation code is not production-ready
+## AI generation status
 
-The existing `/api/ai-generate` implementation is a simulation that creates
-random quality scores and fabricated DOI-shaped identifiers. Do not use it to
-publish, sell, or describe content as researched or DOI-registered. Replace it
-with a clearly disabled response before making the app public, then implement
-real provider, retrieval, provenance, and approval flows from the roadmap.
+`POST /api/ai-generate` now returns HTTP 503 and does not generate or save
+content, quality scores, or DOI-shaped identifiers. This prevents the former
+simulation behavior from producing saleable records. Real provider integration,
+evidence retrieval, provenance, DOI registration, and human approval must be
+implemented and verified before public or commercial use.
